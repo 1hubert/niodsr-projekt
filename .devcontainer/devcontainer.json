@@ -1,0 +1,24 @@
+{
+  "name": "ROS 2 Multi-OS",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "ros",
+  "workspaceFolder": "/workspaces/ros2_multi_os",
+  "runServices": ["ros"],
+  "shutdownAction": "stopCompose",
+  "remoteUser": "ros-user",
+  "forwardPorts": [6080],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-iot.vscode-ros",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.defaultInterpreterPath": "/usr/bin/python3"
+      }
+    }
+  }
+}

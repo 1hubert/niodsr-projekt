@@ -1,0 +1,30 @@
+services:
+  ros:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ros2-multi-os:jazzy
+    container_name: ros2_multi_os
+    init: true
+    working_dir: /workspaces/ros2_multi_os
+    command: ["bash", "-lc", "/opt/ros2-multi-os/scripts/container-entrypoint.sh"]
+    environment:
+      ROS_DISTRO: jazzy
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}
+      ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+      DISPLAY: ${DISPLAY:-:99}
+      DISPLAY_MODE: ${DISPLAY_MODE:-gui}
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - ./src:/workspaces/ros2_multi_os/src
+      - ros2_build:/workspaces/ros2_multi_os/build
+      - ros2_install:/workspaces/ros2_multi_os/install
+      - ros2_log:/workspaces/ros2_multi_os/log
+    ports:
+      - "6080:6080"
+
+volumes:
+  ros2_build:
+  ros2_install:
+  ros2_log:
